@@ -1,0 +1,20 @@
+{
+  "name": "oraclebex-web",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "prisma:migrate": "prisma migrate dev --name init",
+    "prisma:generate": "prisma generate"
+  },
+  "dependencies": {
+    "next": "13.4.8",
+    "react": "18.2.0",
+    "react-dom": "18.2.0",
+    "@prisma/client": "5.11.0",
+    "prisma": "5.11.0",
+    "ccxt": "3.0.69"
+  }
+}
