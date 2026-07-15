@@ -1,0 +1,67 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  name         String?
+  createdAt    DateTime @default(now())
+  affiliate    Affiliate?
+  referrals    Referral[]       @relation("referrer")
+  conversions  Conversion[]
+}
+
+model Affiliate {
+  id            String  @id @default(cuid())
+  userId        String  @unique
+  user          User    @relation(fields: [userId], references: [id])
+  code          String  @unique
+  tier          Int     @default(1)
+  createdAt     DateTime @default(now())
+  totalEarned   Float   @default(0)
+  payouts       Payout[]
+}
+
+model Referral {
+  id        String   @id @default(cuid())
+  code      String
+  referrer  Affiliate? @relation(fields: [referrerId], references: [id])
+  referrerId String?
+  ip        String?
+  userAgent String?
+  cookieSeen Boolean @default(false)
+  createdAt DateTime @default(now())
+}
+
+model Conversion {
+  id           String  @id @default(cuid())
+  userId       String?
+  affiliateId  String?
+  amount       Float
+  commission   Float
+  createdAt    DateTime @default(now())
+}
+
+model Click {
+  id         String  @id @default(cuid())
+  affiliateId String?
+  affiliateCode String?
+  ip         String?
+  userAgent  String?
+  createdAt  DateTime @default(now())
+}
+
+model Payout {
+  id          String  @id @default(cuid())
+  affiliateId String
+  amount      Float
+  method      String
+  status      String  @default("pending")
+  createdAt   DateTime @default(now())
+}
